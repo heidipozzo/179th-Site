@@ -94,6 +94,13 @@
     nav { padding: 16px 20px; }
     .nav-links { display: none; }
   }
+  .sum { width: 100%; border-collapse: collapse; margin: 24px 0 0; font-size: 15px; }
+  .sum th { background: var(--ink); color: white; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; padding: 10px 14px; text-align: left; }
+  .sum td { padding: 10px 14px; border-bottom: 1px solid var(--rule); color: var(--slate); vertical-align: top; }
+  .sum td:first-child { font-weight: 700; color: var(--ink); }
+  .where-list { margin: 16px 0 0 20px; }
+  .where-list li { margin-bottom: 12px; font-size: 16px; color: var(--slate); }
+  .where-list strong { color: var(--ink); }
 </style>
 </head>
 <body>
@@ -102,7 +109,8 @@
   <a href="/" class="nav-brand">179<span>Gridlock</span></a>
   <div class="nav-links">
     <a href="/">Home</a>
-    <a href="evidence.html">Understanding the Numbers</a>
+    <a href="override.html">The Override</a>
+    <a href="hearings.html" style="color: var(--ink); font-weight: 700;">Hearings</a>
     <a href="timeline.html">Timeline</a>
     <a href="compplan.html">Comp Plan</a>
     <a href="appeal.html" style="color: #b91c1c; font-weight: 700;">Fund the Appeal</a>
@@ -121,32 +129,30 @@
     <p>
       Clark County&rsquo;s concurrency code &mdash; CCC 40.350.020 &mdash; requires that roads have adequate
       capacity before development is approved. When a corridor&rsquo;s volume-to-capacity (V/C) ratio
-      exceeds 0.90, the code says development should not proceed until the condition is improved
-      or mitigated. That&rsquo;s the standard the County adopted. It&rsquo;s in the code.
+      exceeds 0.90, the code says development shall not proceed until the condition is improved,
+      either by the County building the improvements or by the developer volunteering mitigation. That&rsquo;s the standard the County adopted. It&rsquo;s in the code.
     </p>
     <p>
-      In practice, the County has not been applying the code as written. Instead, staff have been
-      dismissing corridor V/C failures when the intersections at either end of the failing segment
-      show acceptable levels of service &mdash; a practice that has no basis in the code text.
+      In practice, the County has not been applying the code as written. Staff&rsquo;s method for
+      approving development on failing corridors has kept changing through 2026, and so has the
+      explanation for it. <a href="override.html" style="color: var(--blue); font-weight: 600;">See how the override has shifted &rarr;</a>
     </p>
     <p>
-      This gap between code and practice has been invisible for years because it happens inside
-      technical staff reports that few people read. The hearings below are where that gap became
-      part of the public record.
+      This gap between code and practice has been hard to see because it happens inside technical
+      staff reports that few people read. Even the Hearing Examiners hadn&rsquo;t recognized it as an
+      issue until these cases. The hearings below are where it became part of the public record.
     </p>
     <div class="callout amber">
       <p>
-        <strong>Broad agreement that the code means what it says.</strong> The applicant&rsquo;s own
-        attorney agreed at the April 23 hearing that the County is not following the code.
-        The Hearing Examiner independently identified the same problem. And in a
-        separate submission, the developer&rsquo;s own traffic engineer identified <strong>22 corridors
-        countywide</strong> that exceed the V/C 0.90 standard &mdash; all but one concentrated in just
-        two high-growth areas &mdash; confirming that the plain reading of the code reveals a systemic
-        problem, not an isolated one.
+        <strong>In the spring, there was broad agreement that the code means what it says.</strong> At the
+        April 23 hearing, the applicant&rsquo;s attorney agreed the County is not following the code, and the
+        Hearing Examiner identified the same problem. In a separate submission, the developer&rsquo;s own traffic
+        engineer identified <strong>22 corridors in the Vancouver urban growth area</strong> that exceed the 0.90
+        standard, all but one in two high-growth areas.
       </p>
       <p style="margin-top: 12px;">
-        There is no serious dispute about what the code says. The question is whether the County
-        will follow it.
+        Since then, positions have shifted as new information came to light: in staff&rsquo;s explanations, in
+        the applicants&rsquo; arguments, and in the examiners&rsquo; rulings. The code itself hasn&rsquo;t changed.
       </p>
     </div>
   </div>
@@ -154,7 +160,38 @@
 
 <section>
   <div class="container">
-    <h2>Active Proceedings</h2>
+    <h2>Where things stand</h2>
+    <p>How the code applies to these cases isn&rsquo;t settled.</p>
+    <ul class="where-list">
+      <li><strong>The two examiners have taken different routes.</strong> Turner approved
+        174th Street by accepting the Public Works Director&rsquo;s intersection override. Kearns called that
+        reading of (F)(9) &ldquo;almost an exception that consumes the rule,&rdquo; then approved Heartwood North on
+        staff&rsquo;s recalculated road capacity.</li>
+      <li><strong>174th Street is on appeal.</strong> The Superior Court will decide whether
+        the code allows the override. Oral argument is December 17.</li>
+      <li><strong>Northridge and Salmon Creek Apartments aren&rsquo;t decided.</strong> On one
+        narrow issue, which approved developments count toward traffic volume, Turner ruled against staff. He
+        wrote that the Director&rsquo;s discretion is &ldquo;not unlimited,&rdquo; and that &ldquo;Nothing in the plain
+        language of the Code or the Concurrency Manual authorize the Director to rely on their professional
+        judgment to disregard the requirements of the Code.&rdquo; He also found the County&rsquo;s past practice
+        inconsistent with the code, and held that any method has to be written into the County&rsquo;s
+        concurrency manual.</li>
+    </ul>
+    <table class="sum">
+      <thead><tr><th>Case</th><th>Examiner</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>174th Street Subdivision (100 lots)</td><td>Turner</td><td>Approved July 9 using the intersection override. On appeal; oral argument December 17</td></tr>
+        <tr><td>Heartwood North (146 lots)</td><td>Kearns</td><td>Approved November 13 on staff&rsquo;s recalculated capacity</td></tr>
+        <tr><td>Northridge</td><td>Turner</td><td>Record reopened November 25; volumes must be redone, likely in the new year</td></tr>
+        <tr><td>Salmon Creek Apartments (126 units)</td><td>Turner</td><td>Record reopened November 25 on the same grounds</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Case details</h2>
 
     <div class="case-card">
       <div class="case-header">
@@ -181,25 +218,19 @@
           the Public Works Director may override the code&rsquo;s concurrency requirements &mdash; substituting
           intersection level-of-service for the failing corridor standard &mdash; so staff can approve
           development even where the roads fail the County&rsquo;s own standard. He treated that reading as
-          unambiguous. We&rsquo;re appealing to Superior Court &mdash; and we need to raise $40,000 to do it.
+          unambiguous. Our appeal was filed in Superior Court on July 29. Briefing runs through
+          December 11, and oral argument is December 17. We need to raise $40,000 to see it through.
           <a href="appeal.html" style="color: var(--red-dark); font-weight: 700; text-decoration: underline;">Help fund the appeal &rarr;</a>
         </p>
       </div>
 
       <h3>What happened</h3>
       <p>
-        On April 8, 2026, County staff recommended <strong>denial</strong> of this subdivision
-        because concurrency standards had not been met. This was the first time staff had
-        recommended denial of a corridor development on concurrency grounds. Both this
-        application and the companion Taylor Reserve Subdivision were later reversed to
-        approval during the hearing process.
-      </p>
-      <p>
         At the April 23 hearing before the Hearing Examiner, the concurrency question became
         the central issue. The County&rsquo;s concurrency engineer was unable to identify a code
         basis for the practice of dismissing corridor V/C failures based on intersection
-        performance. The applicant&rsquo;s attorney agreed that the County is not following the code,
-        but argued it represents a long-standing interpretation. The Hearing Examiner
+        performance. The applicant&rsquo;s attorney agreed that the County is not following the code.
+        The Hearing Examiner
         stated that the code &ldquo;doesn&rsquo;t say anything about level of service&rdquo; at bounding
         intersections and that if the parties believe the code needs changing, that&rsquo;s a matter
         for the Planning Commission and Board of Commissioners.
@@ -226,19 +257,17 @@
 
       <div class="callout">
         <p>
-          <strong>The County&rsquo;s response:</strong> Rather than apply the code as written or
-          deny the application, staff indicated they would reverse their recommendation from
-          denial to approval based on a volunteer mitigation letter from the developer. That
-          letter proposes improvements at one intersection &mdash; but does not address the corridor
-          V/C failures the Hearing Examiner identified. The reversal would re-apply the same
-          practice the Hearing Examiner questioned.
+          <strong>The County&rsquo;s response:</strong> Rather than apply the code as written, staff
+          relied on a mitigation letter the developer volunteered. It proposes improvements at one
+          intersection but doesn&rsquo;t address the corridor V/C failures the Hearing Examiner
+          identified. The approval re-applied the same practice the Examiner had questioned.
         </p>
       </div>
 
       <h3>The 22-corridor finding</h3>
       <p>
         On May 11, 2026, the developer&rsquo;s traffic engineer submitted a memorandum into the
-        record identifying 22 corridor segments countywide that exceed the V/C 0.90 standard.
+        record identifying 22 corridor segments in the Vancouver urban growth area that exceed the V/C 0.90 standard.
         All but one are concentrated in just two areas: Salmon Creek/Fairgrounds and
         SR-503/Brush Prairie &mdash; both high-growth corridors where development has outpaced
         infrastructure investment. The memorandum argued that enforcing the code as written
@@ -255,10 +284,6 @@
 
       <h3>Proceeding timeline</h3>
       <ul class="mini-timeline">
-        <li>
-          <span class="date">April 8, 2026</span>
-          Staff recommends denial &mdash; first concurrency-based denial in the corridor (later reversed)
-        </li>
         <li class="highlight">
           <span class="date">April 23, 2026</span>
           Hearing before Examiner Joe Turner &mdash; concurrency engineer unable to cite code
@@ -271,7 +296,7 @@
         </li>
         <li>
           <span class="date">May 11, 2026</span>
-          Developer&rsquo;s engineer submits memo identifying 22 failing corridors countywide
+          Developer&rsquo;s engineer submits memo identifying 22 failing corridors in the Vancouver urban growth area
         </li>
         <li>
           <span class="date">June 4, 2026</span>
@@ -284,9 +309,25 @@
           intersection level-of-service to override the failing corridor concurrency standard, and treats
           that reading as unambiguous.
         </li>
+        <li class="highlight">
+          <span class="date">July 29, 2026</span>
+          Appeal filed in Superior Court under the Land Use Petition Act (LUPA)
+        </li>
         <li>
-          <span class="date">Next</span>
-          The decision is headed to a Superior Court appeal under the Land Use Petition Act (LUPA).
+          <span class="date">October 30, 2026</span>
+          Our opening brief filed
+        </li>
+        <li>
+          <span class="date">November 16, 2026</span>
+          Developer&rsquo;s response brief filed
+        </li>
+        <li>
+          <span class="date">December 11, 2026</span>
+          Our reply due
+        </li>
+        <li class="highlight">
+          <span class="date">December 17, 2026</span>
+          Oral argument before the judge
         </li>
       </ul>
     </div>
@@ -322,13 +363,25 @@
         in the works.&rdquo; The Hearing Examiner granted the continuance to September 10.
       </p>
 
+      <div class="callout amber">
+        <p>
+          <strong>Decision issued November 13, 2026 &mdash; approved.</strong> At the September 10 hearing,
+          Examiner Kearns pushed back on staff&rsquo;s use of subsection (F)(9) as a catch-all override,
+          calling it &ldquo;almost an exception that consumes the rule,&rdquo; and asked staff to explain
+          their position in writing. Staff answered by recalculating the capacity of NE 99th and NE 119th
+          Streets themselves, the first time staff had done that calculation, instead of using the capacity values written into the code. With the higher
+          capacity, the failing corridors passed, and the subdivision was approved. A second examiner has
+          now allowed staff to set the code&rsquo;s standard aside &mdash; by a different route than the first.
+        </p>
+      </div>
+
       <div class="callout">
         <p>
           <strong>&ldquo;Rather not get a denial.&rdquo;</strong> The applicant&rsquo;s own attorney
           is conceding that the current code produces a denial. He&rsquo;s not arguing the code allows
-          approval &mdash; he&rsquo;s asking to wait until someone changes the code. Meanwhile, the
-          Council pulled its interim ordinance on June 10 to wait for Turner&rsquo;s 174th Street decision.
-          Everyone is waiting &mdash; because everyone knows what the code says.
+          approval &mdash; he&rsquo;s asking to wait until someone changes the code. The Council never
+          changed it. Instead, by the time the case came back, staff had a new way to make the failing
+          roads pass.
         </p>
       </div>
 
@@ -340,66 +393,64 @@
         </li>
         <li>
           <span class="date">September 10, 2026</span>
-          Continued hearing before Hearing Examiner Daniel Kearns
+          Continued hearing before Hearing Examiner Daniel Kearns &mdash; Examiner asks staff to explain
+          the (F)(9) override in writing; record held open
+        </li>
+        <li>
+          <span class="date">September &ndash; October 2026</span>
+          Staff submit their own capacity recalculations for NE 99th and NE 119th Streets; applicant&rsquo;s
+          final argument filed October 13
+        </li>
+        <li class="highlight">
+          <span class="date">November 13, 2026</span>
+          Final Order &mdash; subdivision <strong>approved</strong>, relying on staff&rsquo;s recalculated capacity
         </li>
       </ul>
     </div>
 
     <div class="case-card">
       <div class="case-header">
-        <div class="case-name">Upcoming Hearings</div>
-        <div class="case-number">August 13, 2026</div>
+        <div class="case-name">More Corridor Applications</div>
+        <div class="case-number">West of I-5</div>
       </div>
       <p>
-        Three more corridor-area applications are scheduled for hearing on the same day.
-        Each turns on the same concurrency question raised in the 174th Street proceeding.
-        Written comments filed before the hearing become part of the permanent record.
+        Two more corridor-area applications, Northridge and Salmon Creek Apartments, were set for hearing
+        on August 13, postponed, and heard October 22. Each turns on the same concurrency question raised in the 174th Street proceeding. Written comments
+        filed before a hearing become part of the permanent record.
+      </p>
+      <p>
+        These cases also show how much a traffic study&rsquo;s result depends on which approved developments
+        it counts. Two developer-commissioned studies by the same firm, four months apart, looked at the same
+        stretch of NE 179th Street (Delfel Road to NE 15th Avenue) with the same capacity. The Towhee Creek
+        study counted 24 approved-but-unbuilt developments and found the road failing (V/C 1.009). The
+        Northridge study counted 4 and found it passing (V/C 0.787). The road didn&rsquo;t change. The list did.
       </p>
       <ul class="mini-timeline">
         <li class="highlight">
-          <span class="date">Towhee Creek &nbsp;&middot;&nbsp; PLD-2026-00029</span>
-          Hearing before Hearing Examiner Joe Turner
-        </li>
-        <li class="highlight">
-          <span class="date">Northridge</span>
-          Hearing before Hearing Examiner Joe Turner
+          <span class="date">Northridge &nbsp;&middot;&nbsp; PLD-2026-00067</span>
+          Heard October 22 before Hearing Examiner Joe Turner. November 25: record reopened &mdash; the
+          traffic volumes must be redone the way the code requires
         </li>
         <li class="highlight">
           <span class="date">Salmon Creek Apartments &nbsp;&middot;&nbsp; PSR-2026-00040</span>
-          Hearing on the same date
+          Heard October 22 before Hearing Examiner Joe Turner. November 25: record reopened on the same grounds
         </li>
       </ul>
-    </div>
-  </div>
-</section>
 
-<section>
-  <div class="container">
-    <h2>The pattern</h2>
-    <p>
-      The 174th Street Subdivision and Heartwood North are not isolated cases. They are the most
-      visible examples of a pattern that has played out across development applications in
-      multiple corridors:
-    </p>
-    <p>
-      Developer-commissioned traffic studies document corridor segments exceeding V/C 0.90.
-      Staff dismiss the failures using a practice &mdash; the intersection LOS override &mdash; that has
-      no basis in the adopted code. Development is approved. Roads remain unbuilt. And the
-      corridors get worse.
-    </p>
-    <p>
-      What makes these proceedings different is that the practice is finally being examined
-      on the record. In the 174th Street hearing, the concurrency engineer could not defend it.
-      The developer&rsquo;s attorney conceded it is not in the code. The Hearing Examiner identified
-      the same problem independently. And the developer&rsquo;s own traffic engineer confirmed, in a
-      separate submission, that the issue extends to 22 corridors countywide &mdash; concentrated in
-      exactly two areas: Salmon Creek/Fairgrounds and SR-503/Brush Prairie. Heartwood North is
-      in one of those two areas.
-    </p>
-    <p>
-      The code says the County should either build the roads or not approve the development.
-      The County is choosing to do neither &mdash; and that is not what the code authorizes.
-    </p>
+      <div class="callout amber">
+        <p>
+          <strong>November 25: Turner sends both cases back.</strong> Instead of approving Northridge and
+          Salmon Creek Apartments, the Examiner reopened both records and told the County and the applicant
+          to redo the traffic volumes as the code requires. Approved developments outside the study area
+          count if their trips use the studied roads. Developments still building or selling lots count.
+          Developments approved after the study was scoped count. He found the County&rsquo;s practice of
+          leaving some of these out has no support in the code or the County&rsquo;s concurrency manual, and
+          that any such practice has to be written into the manual. He noted the corridor is operating very
+          near capacity, where omissions that might be minor elsewhere could mean failure. The revised
+          analysis likely won&rsquo;t come in until the new year.
+        </p>
+      </div>
+    </div>
   </div>
 </section>
 

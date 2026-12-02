@@ -205,6 +205,16 @@
     .tl-item::before { left: 14px; }
     .legend { margin-left: 48px; }
   }
+  details.era > summary { list-style: none; cursor: pointer; }
+  details.era > summary::-webkit-details-marker { display: none; }
+  .era-head { font-size: 15px; color: var(--slate); margin-top: 4px; }
+  .era-toggle { display: inline-block; margin-top: 8px; padding: 6px 14px; border: 1.5px solid var(--blue); border-radius: 999px; background: var(--blue-light); color: var(--blue); font-size: 13px; font-weight: 700; }
+  .era-toggle::before { content: 'Show events \25BE'; }
+  details.era[open] .era-toggle::before { content: 'Hide events \25B4'; }
+  details.era > summary:hover .era-toggle { background: var(--blue); color: white; }
+  details.era > summary:hover .tl-era-label { text-decoration: underline; text-underline-offset: 4px; }
+  details.era { margin-bottom: 8px; }
+  .tl-era { margin-top: 32px; margin-bottom: 12px; }
 </style>
 </head>
 <body>
@@ -213,8 +223,9 @@
   <a href="/" class="nav-brand">179<span>Gridlock</span></a>
   <div class="nav-links">
     <a href="/">Home</a>
-    <a href="evidence.html">Understanding the Numbers</a>
-    <a href="hearings.html">Land Use Hearings</a>
+    <a href="override.html">The Override</a>
+    <a href="hearings.html">Hearings</a>
+    <a href="timeline.html" style="color: var(--ink); font-weight: 700;">Timeline</a>
     <a href="compplan.html">Comp Plan</a>
     <a href="appeal.html" style="color: #b91c1c; font-weight: 700;">Fund the Appeal</a>
   </div>
@@ -230,6 +241,17 @@
   </p>
 </div>
 
+<div style="max-width: 760px; margin: 0 auto 32px; padding: 0 40px;">
+  <div style="background: var(--ink); color: white; border-radius: 8px; padding: 28px 32px;">
+    <div style="font-family: var(--serif); font-size: 24px; margin-bottom: 12px;">Where it stands: seven years after urban holding was lifted</div>
+    <ul style="margin: 0 0 0 20px; color: rgba(255,255,255,0.85); font-size: 16px; line-height: 1.6;">
+      <li style="margin-bottom: 10px;"><strong style="color: white;">The roads still aren&rsquo;t built.</strong> No major corridor project is complete. The NE 29th roundabout is under construction, due in 2027. NE 179th from NE 29th to NE 50th and the NE 50th roundabout aren&rsquo;t funded. The I-5/179th interchange, a state project, is now estimated at $117.8 million, up from $86 million.</li>
+      <li style="margin-bottom: 10px;"><strong style="color: white;">Housing is already near the 2018 projection, and more is coming.</strong> In the area where urban holding was lifted, approved projects plus those that have gone through pre-application total about 4,670 homes, 97% of the 4,815 projected for full build-out in 2018. Those projects still have to finish the process, but with code changes and upzoning allowing more density, far more housing is coming than was planned.</li>
+      <li><strong style="color: white;">The roads already fail, before most of it is built.</strong> Developer-commissioned traffic studies show NE 179th eastbound at a V/C of 1.17, well over the 0.90 limit. It will take several years for the approved homes to be built and occupied, and their traffic will arrive on roads that still aren&rsquo;t sufficient.</li>
+    </ul>
+  </div>
+</div>
+
 <div class="timeline-container">
 
   <div class="legend">
@@ -239,7 +261,8 @@
     <div class="legend-item"><div class="legend-dot failure"></div> Deadline missed / failure documented</div>
   </div>
 
-  <div class="tl-era"><div class="tl-era-label">1997: The Problem Is Already Known</div></div>
+  <details class="era">
+  <summary class="tl-era"><div class="tl-era-label">1997: The Problem Is Already Known</div><div class="era-head">Holding placed until a road plan was adopted</div><span class="era-toggle"></span></summary>
 
   <div class="tl-item warning">
     <div class="tl-date">February 1997</div>
@@ -253,7 +276,10 @@
     <div class="tl-desc">The Salmon Creek Fairgrounds Regional Road Plan is adopted, lifting the temporary holding zone. The plan addresses arterial, circulation, and access management issues. The approach: plan first, then allow development. This is the opposite of what happens in 2019.</div>
   </div>
 
-  <div class="tl-era"><div class="tl-era-label">1999&ndash;2007: Salmon Creek Fails Anyway</div></div>
+  </details>
+
+  <details class="era">
+  <summary class="tl-era"><div class="tl-era-label">1999&ndash;2007: Salmon Creek Fails Anyway</div><div class="era-head">Two moratoria when development outran the roads</div><span class="era-toggle"></span></summary>
 
   <div class="tl-item neutral">
     <div class="tl-date">January 1999</div>
@@ -279,7 +305,10 @@
     <div class="tl-desc">Another moratorium imposed on the Salmon Creek area. Hundreds of projects placed on hold. The $133 million Salmon Creek Interchange Project (I-5 at NE 139th Street) is the County&rsquo;s answer &mdash; but it won&rsquo;t be complete for nearly a decade.</div>
   </div>
 
-  <div class="tl-era"><div class="tl-era-label">2008: The Warning No One Heeded</div></div>
+  </details>
+
+  <details class="era">
+  <summary class="tl-era"><div class="tl-era-label">2008: The Warning No One Heeded</div><div class="era-head">Staff warn capacity will run out in ten years, around 2018</div><span class="era-toggle"></span></summary>
 
   <div class="tl-item warning">
     <div class="tl-date">November 2008</div>
@@ -288,7 +317,10 @@
     <div class="tl-quote">&ldquo;If Phase 2 does not reach &lsquo;reasonably funded&rsquo; status in about ten years, then there will not be adequate capacity to serve non-WSUV growth in their area.&rdquo;<span class="tl-attribution">&mdash; Clark County Staff Report, October 31, 2008</span></div>
   </div>
 
-  <div class="tl-era"><div class="tl-era-label">2014: The Rules Change</div></div>
+  </details>
+
+  <details class="era">
+  <summary class="tl-era"><div class="tl-era-label">2014: The Rules Change</div><div class="era-head">Salmon Creek interchange opens; County adopts the 0.90 V/C standard</div><span class="era-toggle"></span></summary>
 
   <div class="tl-item neutral">
     <div class="tl-date">August 2014</div>
@@ -303,14 +335,20 @@
     <div class="tl-quote">&ldquo;When we made this change, it dramatically lowered our needed projects and subsequently lowered our TIF rates as a result.&rdquo;<span class="tl-attribution">&mdash; Matt Herman, Public Works, March 2019</span></div>
   </div>
 
-  <div class="tl-era"><div class="tl-era-label">2015&ndash;2016: State Funding</div></div>
+  </details>
+
+  <details class="era">
+  <summary class="tl-era"><div class="tl-era-label">2015&ndash;2016: State Funding</div><div class="era-head">State funds part of the I-5/179th interchange</div><span class="era-toggle"></span></summary>
   <div class="tl-item promise">
     <div class="tl-date">2015&ndash;2016</div>
     <div class="tl-title">Connecting Washington funds I-5/179th interchange ($50M)</div>
     <div class="tl-desc">State legislature allocates $50 million for the interchange replacement. Funds won&rsquo;t be available until the 2023&ndash;2025 biennium &mdash; and that&rsquo;s when design can begin, not construction. In 2016, the County pays WSDOT $232,000 for practical design guidance to start preliminary work.</div>
   </div>
 
-  <div class="tl-era"><div class="tl-era-label">2018: Warnings Ignored</div></div>
+  </details>
+
+  <details class="era">
+  <summary class="tl-era"><div class="tl-era-label">2018: Warnings Ignored</div><div class="era-head">WSDOT recommends denial; it&rsquo;s never disclosed at the hearings that follow</div><span class="era-toggle"></span></summary>
   <div class="tl-item failure">
     <div class="tl-date">September 2018</div>
     <div class="tl-title">Skyview Station TIS: first documented corridor failure</div>
@@ -329,7 +367,10 @@
     <div class="tl-desc">40 acres, 200 SF homes + 326 apartments, 402 PM peak trips. Council approves 41 days after WSDOT recommended denial.</div>
   </div>
 
-  <div class="tl-era"><div class="tl-era-label">2019: The Floodgates Open</div></div>
+  </details>
+
+  <details class="era">
+  <summary class="tl-era"><div class="tl-era-label">2019: The Floodgates Open</div><div class="era-head">Urban holding lifted on 2,200 acres with no road construction plan</div><span class="era-toggle"></span></summary>
   <div class="tl-item approval">
     <div class="tl-date">February 21, 2019</div>
     <div class="tl-title">Phase 2: Holt Homes &mdash; 705 units, no road construction plan</div>
@@ -394,7 +435,10 @@
     <div class="tl-desc">Council lifts urban holding on the entire area based on a finding that infrastructure is &ldquo;reasonably funded.&rdquo; But the GMA requires improvements to be completed or financially committed to complete within six years &mdash; a standard that was never properly evaluated. WSDOT had already said the interchange wouldn&rsquo;t be functional until 2028 (and told the public 2030). Staff&rsquo;s own slides showed construction going beyond 2024. The legal standard was reframed from &ldquo;complete within six years&rdquo; to merely &ldquo;reasonably funded&rdquo; &mdash; and no one corrected it.</div>
   </div>
 
-  <div class="tl-era"><div class="tl-era-label">2020: Development Accelerates, Infrastructure Doesn&rsquo;t</div></div>
+  </details>
+
+  <details class="era">
+  <summary class="tl-era"><div class="tl-era-label">2020: Development Accelerates, Infrastructure Doesn&rsquo;t</div><div class="era-head">Development accelerates; roads don&rsquo;t</div><span class="era-toggle"></span></summary>
   <div class="tl-item failure">
     <div class="tl-date">February&ndash;July 2020</div>
     <div class="tl-title">Five traffic studies: NE 179th already failing at V/C 1.01&ndash;1.03</div>
@@ -411,7 +455,10 @@
     <div class="tl-desc">Hearing Examiner approves WSU&rsquo;s master plan update (PLD-2019-00041) adding undergraduate housing to campus. During testimony, David Jardin (County) and the WSU representative both stated that reserved trips remain valid as long as the master plan is valid. The 1999 development agreement&rsquo;s 27-year term expired December 31, 2025. The 2008 amendment added trips but did not extend the term.</div>
   </div>
 
-  <div class="tl-era"><div class="tl-era-label">2021&ndash;2022: Planning Starts &mdash; Years After Development Approved</div></div>
+  </details>
+
+  <details class="era">
+  <summary class="tl-era"><div class="tl-era-label">2021&ndash;2022: Planning Starts &mdash; Years After Development Approved</div><div class="era-head">Road planning starts, years after approvals</div><span class="era-toggle"></span></summary>
   <div class="tl-item failure">
     <div class="tl-date">2021</div>
     <div class="tl-title">Three more studies: failures continue, V/C reaches 1.04</div>
@@ -438,7 +485,10 @@
     <div class="tl-desc">After a February 3 work session and February 17 hearing. Then moves to Council: work session April 19, hearing May 3, public open house August 11, work session September 28 &mdash; all in 2022. Community listening sessions June&ndash;July 2023. Won&rsquo;t be adopted until July 18, 2023.</div>
   </div>
 
-  <div class="tl-era"><div class="tl-era-label">2023: The Admission</div></div>
+  </details>
+
+  <details class="era">
+  <summary class="tl-era"><div class="tl-era-label">2023: The Admission</div><div class="era-head">Public Works Director: the six-year timeline was never feasible</div><span class="era-toggle"></span></summary>
   <div class="tl-item warning">
     <div class="tl-date">June 6, 2023</div>
     <div class="tl-title">Council votes 3-2 to rezone commercial land to residential</div>
@@ -462,7 +512,10 @@
     <div class="tl-desc">Approved while NE 179th EB fails at V/C 1.05 and rising. Infrastructure still unbuilt.</div>
   </div>
 
-  <div class="tl-era"><div class="tl-era-label">2024: Slippage Continues</div></div>
+  </details>
+
+  <details class="era">
+  <summary class="tl-era"><div class="tl-era-label">2024: Slippage Continues</div><div class="era-head">Approvals continue as failures worsen</div><span class="era-toggle"></span></summary>
   <div class="tl-item failure">
     <div class="tl-date">May&ndash;November 2024</div>
     <div class="tl-title">Three subdivisions approved despite worsening failures</div>
@@ -479,7 +532,10 @@
     <div class="tl-desc">Written testimony on the Comp Plan recommends increased density in the corridor, citing HB 1181 VMT requirements. But the same letter acknowledges VMT reductions are &ldquo;likely impossible without some allowances for related land uses to locate nearer to each other&rdquo; &mdash; an admission that the corridor lacks the employment land needed to make the density work. The Council made this worse in June 2023 by rezoning Three Creeks North from commercial to residential.</div>
   </div>
 
-  <div class="tl-era"><div class="tl-era-label">2025: Six Years Pass, No Roads</div></div>
+  </details>
+
+  <details class="era">
+  <summary class="tl-era"><div class="tl-era-label">2025: Six Years Pass, No Roads</div><div class="era-head">Six years pass with no major road project complete</div><span class="era-toggle"></span></summary>
   <div class="tl-item failure">
     <div class="tl-date">February&ndash;December 2025</div>
     <div class="tl-title">Seven more traffic studies &mdash; eight segments now failing</div>
@@ -508,118 +564,165 @@
     <span class="tl-badge red">SIX YEARS &mdash; NO MAJOR PROJECTS COMPLETE</span>
   </div>
 
-  <div class="tl-era"><div class="tl-era-label">2026: Approvals Continue</div></div>
+  </details>
+
+  <details class="era" open>
+  <summary class="tl-era"><div class="tl-era-label">2026: Challenging the Override</div><div class="era-head">We challenged the practice on the record; staff kept changing the method, and the question is now before a judge</div><span class="era-toggle"></span></summary>
+
   <div class="tl-item failure">
     <div class="tl-date">January 6, 2026</div>
-    <div class="tl-title">RTC presentation: further slippage</div>
-    <div class="tl-desc">Brian Muhu shows construction starts pushed to 2029 for some projects. NE 50th roundabout pushed to 2035+.</div>
-  </div>
-  <div class="tl-item failure">
-    <div class="tl-date">January&ndash;March 2026</div>
-    <div class="tl-title">278 more lots approved despite eight failing road segments</div>
-    <div class="tl-desc">Four Creeks North (39, Jan 21), Kozy Manor (39, Feb 27), Three Creeks East (200, Mar 6). All approved after the six-year mark passed. All rely on the same unbuilt TIP projects. NE 179th EB now at V/C 1.17.</div>
+    <div class="tl-title">Further slippage</div>
+    <div class="tl-desc">A regional transportation presentation shows construction starts pushed to 2029 for some projects, and the NE 50th roundabout to 2035 or later.</div>
   </div>
 
   <div class="tl-item failure">
-    <div class="tl-date">April 8, 2026</div>
-    <div class="tl-title">Staff recommends denial of two subdivisions on concurrency grounds</div>
-    <div class="tl-desc">For the first time, County staff recommend denial of the 174th Street Subdivision (100 lots) and Taylor Reserve Subdivision (35 lots) because concurrency standards have not been met. The same planner and concurrency engineer issue both denial recommendations on the same day. Hearing set for April 23. Both recommendations are later reversed to approval during the hearing process.</div>
-    <span class="tl-badge red">FIRST STAFF DENIALS ON CONCURRENCY &mdash; LATER REVERSED</span>
+    <div class="tl-date">January&ndash;March 2026</div>
+    <div class="tl-title">278 more lots approved</div>
+    <div class="tl-desc">Four Creeks North, Kozy Manor and Three Creeks East are approved while NE 179th eastbound fails at V/C 1.17. All rely on the same unbuilt projects.</div>
   </div>
 
   <div class="tl-item failure">
     <div class="tl-date">April 23, 2026</div>
-    <div class="tl-title">Hearing reveals concurrency practice has no code basis</div>
-    <div class="tl-desc">At the 174th Street Subdivision hearing (PLD-2026-00002) before Hearing Examiner Joe Turner, the County&rsquo;s concurrency engineer is unable to identify a code basis for the practice of dismissing corridor V/C failures when bounding intersections show acceptable levels of service. The developer&rsquo;s attorney concedes the practice is not literally in the code. The Hearing Examiner states that CCC 40.350.020(G)(1)(a) &ldquo;doesn&rsquo;t say anything about level of service&rdquo; at bounding intersections and that if the code needs changing, that&rsquo;s a matter for the Planning Commission and Board of Commissioners.</div>
-    <div class="tl-desc" style="margin-top: 10px;">Staff indicates it will reverse its denial recommendation to approval based on a volunteer mitigation letter addressing one intersection &mdash; without resolving the corridor V/C failures the Examiner identified.</div>
-    <div class="tl-quote">&ldquo;doesn&rsquo;t say anything about level of service&rdquo; at bounding intersections.<br><span class="tl-cite">&mdash; Hearing Examiner Joe Turner, April 23, 2026</span></div>
+    <div class="tl-title">174th Street hearing: no code basis for the override</div>
+    <div class="tl-desc">The County&rsquo;s concurrency engineer can&rsquo;t identify a code basis for setting aside failing corridors based on intersections. The Hearing Examiner notes the code &ldquo;doesn&rsquo;t say anything about level of service&rdquo; at those intersections. <a href="override.html" style="color: var(--blue);">How the override shifted &rarr;</a></div>
   </div>
 
   <div class="tl-item warning">
     <div class="tl-date">April 24 &ndash; May 13, 2026</div>
-    <div class="tl-title">Coordinated developer outreach to change the code</div>
-    <div class="tl-desc">Within hours of the April 23 hearing, multiple developer-side parties began contacting the County to change the concurrency code rather than comply with it. The applicant&rsquo;s attorney (Morasch) emailed County staff the morning after the hearing requesting an interim code amendment. A separate developer attorney (Erikson) submitted letters conceding that NE 179th Street corridor segments fail under background V/C conditions (V/C 1.042 and 1.137) and acknowledging staff have not been applying the code as written. The Ginn Group called for &ldquo;emergency action.&rdquo; PLS Engineering sent a failing corridors map and project list showing 80% of their 2026 projects affected. The Building Industry Association of Clark County sent a letter to Council requesting an emergency ordinance, citing 29+ projects and 1,500+ units.</div>
-    <div class="tl-desc" style="margin-top: 10px;">Five distinct channels &mdash; all conceding the code produces denials as written, all asking to change the rules rather than follow them.</div>
+    <div class="tl-title">Developers ask the County to change the code</div>
+    <div class="tl-desc">Five developer-side parties, including the Building Industry Association citing 29+ projects and 1,500+ units, ask for a code change rather than defending the practice.</div>
   </div>
 
   <div class="tl-item approval">
     <div class="tl-date">April 27, 2026</div>
     <div class="tl-title">Council selects Preferred Alternative 2</div>
-    <div class="tl-desc">The County Council selects Preferred Alternative 2 for the 2025 Comprehensive Plan update, increasing allowable density in the corridor &mdash; though less than originally proposed. The selection comes four days after the April 23 hearing in which the developer&rsquo;s own attorney conceded that the concurrency practice underlying corridor approvals has no code basis.</div>
-    <div class="tl-desc" style="margin-top: 10px;">Adoption is targeted for October 2026. The concurrency methodology question raised at the April 23 hearing is not addressed.</div>
+    <div class="tl-desc">The Council picks the Comprehensive Plan alternative that increases density in the corridor.</div>
   </div>
 
   <div class="tl-item failure">
     <div class="tl-date">May 11, 2026</div>
-    <div class="tl-title">Developer&rsquo;s engineer identifies 22 failing corridors countywide</div>
-    <div class="tl-desc">Daniel Stumpf, PE &mdash; the traffic engineer who prepared five developer-commissioned traffic studies for corridor projects &mdash; submits a Failing Corridor Evaluation Memorandum into the 174th Street record identifying 22 corridor segments within the Vancouver Urban Growth Area that exceed the V/C 0.90 standard under CCC 40.350.020(G)(1)(a). All but one are concentrated in just two high-growth areas: Salmon Creek/Fairgrounds and SR-503/Brush Prairie.</div>
-    <div class="tl-desc" style="margin-top: 10px;">The memorandum argues that enforcing the code as written would affect development across the county. But the geographic concentration tells a different story: these are exactly the growth areas where development has been approved without adequate infrastructure investment.</div>
-    <span class="tl-badge amber">22 CORRIDORS FAILING &mdash; ALMOST ALL IN TWO AREAS</span>
+    <div class="tl-title">Developer&rsquo;s engineer identifies 22 failing corridors</div>
+    <div class="tl-desc">All but one are in two high-growth areas: Salmon Creek/Fairgrounds and SR-503/Brush Prairie.</div>
+    <span class="tl-badge amber">22 FAILING CORRIDORS</span>
+  </div>
+
+  <div class="tl-item failure">
+    <div class="tl-date">May 21, 2026</div>
+    <div class="tl-title">Staff cite (F)(9) for the first time</div>
+    <div class="tl-desc">Partway through the 174th Street hearing, staff cite subsection (F)(9) and, for the first time, argue a road can carry more than the code&rsquo;s capacity. <a href="override.html" style="color: var(--blue);">How the override shifted &rarr;</a></div>
   </div>
 
   <div class="tl-item warning">
-    <div class="tl-date">June 3, 2026</div>
-    <div class="tl-title">Councilor Yung adds interim concurrency ordinance to Council agenda</div>
-    <div class="tl-desc">Councilor Glen Yung adds an interim concurrency ordinance to the County Council agenda. No written proposal is released. Ordinance later pulled on June 10 to wait for Hearing Examiner Turner&rsquo;s decision on 174th Street.</div>
-  </div>
-
-  <div class="tl-item warning">
-    <div class="tl-date">June 10, 2026</div>
-    <div class="tl-title">Interim ordinance pulled from Council agenda</div>
-    <div class="tl-desc">Councilor Yung pulls the interim concurrency ordinance from the Council agenda, opting to wait for Hearing Examiner Turner&rsquo;s decision on the 174th Street Subdivision before proceeding. The Council wants to see how the hearing examiner resolves the concurrency methodology question before changing the code.</div>
+    <div class="tl-date">June 3 &ndash; 10, 2026</div>
+    <div class="tl-title">Interim ordinance added, then pulled</div>
+    <div class="tl-desc">An interim concurrency ordinance goes on the Council agenda, then is pulled to wait for the 174th Street decision.</div>
   </div>
 
   <div class="tl-item failure">
     <div class="tl-date">June 11, 2026</div>
-    <div class="tl-title">Heartwood North hearing &mdash; applicant asks to continue, &ldquo;rather not get a denial&rdquo;</div>
-    <div class="tl-desc">At the Heartwood North hearing before Hearing Examiner Kearns, the applicant&rsquo;s attorney (Steve Morasch) requests a continuance, stating on the record that he&rsquo;d &ldquo;rather not get a denial if there&rsquo;s a code fix in the works.&rdquo; Originally requested for August, Morasch pushes to September for &ldquo;a little bit more leeway to see if the code does get fixed.&rdquo; Hearing continued to September 10. The stated reason is itself a concession: denial is the expected outcome under the current code.</div>
-    <span class="tl-badge red">APPLICANT CONCEDES CODE PRODUCES DENIAL</span>
-  </div>
-
-  <div class="tl-item promise">
-    <div class="tl-date">July 1, 2026</div>
-    <div class="tl-title">Council work session &mdash; Transportation chapter</div>
-    <div class="tl-desc">The County Council held its work session on the Transportation chapter, project list, and evaluation criteria for the Comprehensive Plan update. Work sessions are open to the public but do not include verbal public comment. Written testimony is accepted at any time. <a href="compplan.html" style="color: var(--blue);">See Comp Plan dates and example comments &rarr;</a></div>
-  </div>
-
-  <div class="tl-item promise">
-    <div class="tl-date">July 2, 2026</div>
-    <div class="tl-title">Planning Commission work session &mdash; Housing, Transportation</div>
-    <div class="tl-desc">Planning Commission work session covering Schools, Housing, and the Transportation chapter, project list, and evaluation criteria for the Comprehensive Plan update. Work sessions are open to the public but do not include verbal public comment. Written testimony is accepted at any time. <a href="compplan.html" style="color: var(--blue);">See Comp Plan dates and example comments &rarr;</a></div>
+    <div class="tl-title">Heartwood North: &ldquo;rather not get a denial&rdquo;</div>
+    <div class="tl-desc">The applicant&rsquo;s attorney asks to postpone to September, saying he&rsquo;d &ldquo;rather not get a denial if there&rsquo;s a code fix in the works.&rdquo;</div>
   </div>
 
   <div class="tl-item failure">
     <div class="tl-date">July 9, 2026</div>
-    <div class="tl-title">174th Street Subdivision approved &mdash; Examiner adopts the override</div>
-    <div class="tl-desc">Hearing Examiner Turner issues his Final Order approving the 100-lot subdivision. The order adopts Staff&rsquo;s position that the code lets the Public Works Director override the corridor concurrency requirements &mdash; substituting intersection level-of-service for the failing corridor standard &mdash; the same practice Turner had questioned at the April 23 hearing for lacking a basis in the code. In effect, staff can approve development even where the roads fail the County&rsquo;s own standard. The order treats that reading as unambiguous. The decision is headed to a Superior Court appeal under the Land Use Petition Act.</div>
-    <span class="tl-badge red">OVERRIDE UPHELD &mdash; APPEAL AHEAD</span>
+    <div class="tl-title">174th Street approved &mdash; Examiner adopts the override</div>
+    <div class="tl-desc">Hearing Examiner Turner rules the Public Works Director may override the failing corridors. <a href="appeal.html" style="color: var(--blue);">The appeal &rarr;</a></div>
+    <span class="tl-badge red">OVERRIDE UPHELD &mdash; APPEALED</span>
   </div>
 
-  <div class="tl-era"><div class="tl-era-label">What&rsquo;s Ahead</div></div>
+  <div class="tl-item failure">
+    <div class="tl-date">July 29, 2026</div>
+    <div class="tl-title">Appeal filed in Superior Court</div>
+    <div class="tl-desc">Residents appeal the 174th Street decision under the Land Use Petition Act. <a href="appeal.html" style="color: var(--blue);">The appeal &rarr;</a></div>
+    <span class="tl-badge blue">APPEAL FILED</span>
+  </div>
 
   <div class="tl-item warning">
-    <div class="tl-date">August 5, 2026 &middot; 9:00 AM</div>
-    <div class="tl-title">Council work session &mdash; Concurrency Code, Level of Service, potential upzoning</div>
-    <div class="tl-desc">Clark County Council work session to review the Concurrency Code, the level-of-service standard in the code, and potential upzoning along the 179th corridor &mdash; the same concurrency methodology at the center of the 174th Street proceeding and the interim ordinance the Council pulled on June 10 to wait for Turner&rsquo;s decision. Hybrid: 6th floor, Public Service Center, 1300 Franklin Street, or via WebEx. Work sessions do not include verbal public comment, but written testimony is accepted at any time. <a href="https://clark.wa.gov/councilors/work-sessions-1-review-concurrency-code-level-service-code-potential-upzoning-along" target="_blank" style="color: var(--blue);">County meeting details &rarr;</a></div>
-    <span class="tl-badge red">CONCURRENCY ON THE COUNCIL AGENDA</span>
+    <div class="tl-date">August 5, 2026</div>
+    <div class="tl-title">Council work session on concurrency cancelled</div>
+    <div class="tl-desc">The session on concurrency and 179th, where Four Creeks had been accepted to present, is cancelled after the appeal is filed.</div>
   </div>
 
   <div class="tl-item warning">
     <div class="tl-date">September 10, 2026</div>
-    <div class="tl-title">Heartwood North hearing (continued)</div>
-    <div class="tl-desc">Continued hearing before Hearing Examiner Kearns. By this date, Turner will have ruled on 174th Street, the Council will have had its transportation work sessions, and the trajectory of the concurrency code will be clearer. Morasch parked the case at the one date where he has maximum information and minimum exposure.</div>
+    <div class="tl-title">Heartwood North: second examiner questions the override</div>
+    <div class="tl-desc">Examiner Kearns calls the (F)(9) reading &ldquo;almost an exception that consumes the rule&rdquo; and asks staff to explain in writing.</div>
+  </div>
+
+  <div class="tl-item approval">
+    <div class="tl-date">October 13, 2026</div>
+    <div class="tl-title">Council adopts the Comprehensive Plan</div>
+    <div class="tl-desc">More density in the corridor. The 20-year transportation plan is $554 million short, and &ldquo;reassessment of the land use plan&rdquo; was dropped as a response. <a href="compplan.html" style="color: var(--blue);">Comp Plan &rarr;</a></div>
+  </div>
+
+  <div class="tl-item neutral">
+    <div class="tl-date">October 22, 2026</div>
+    <div class="tl-title">Northridge and Salmon Creek Apartments heard</div>
+    <div class="tl-desc">Both go before Hearing Examiner Turner. <a href="hearings.html" style="color: var(--blue);">Hearings &rarr;</a></div>
   </div>
 
   <div class="tl-item promise">
-    <div class="tl-date">October 2026 (targeted)</div>
-    <div class="tl-title">Comprehensive Plan adoption</div>
-    <div class="tl-desc">The County Council is expected to adopt the 2025 Comprehensive Plan update, setting density and infrastructure commitments for the next 20 years. Planning Commission hearings and the Final EIS will precede adoption. The concurrency methodology question &mdash; raised at the April 23 hearing and confirmed by the developer&rsquo;s own engineer&rsquo;s 22-corridor finding &mdash; remains unresolved.</div>
+    <div class="tl-date">October 30 &amp; November 16, 2026</div>
+    <div class="tl-title">Appeal briefing</div>
+    <div class="tl-desc">Our opening brief is filed October 30; the developer&rsquo;s response, November 16.</div>
+  </div>
+
+  <div class="tl-item failure">
+    <div class="tl-date">November 3, 2026</div>
+    <div class="tl-title">Six-year road plan stops at NE 29th</div>
+    <div class="tl-desc">NE 29th&ndash;NE 50th, the NE 50th roundabout, and 179th west of Delfel aren&rsquo;t funded. The Road Fund dips into reserves by the end of the six years, and the interchange estimate rises to $117.8 million.</div>
+  </div>
+
+  <div class="tl-item failure">
+    <div class="tl-date">November 13, 2026</div>
+    <div class="tl-title">Heartwood North approved on staff&rsquo;s recalculated capacity</div>
+    <div class="tl-desc">The first time staff calculated a road&rsquo;s capacity themselves. Two examiners have now let the standard be set aside, by two different routes. <a href="override.html" style="color: var(--blue);">How the override shifted &rarr;</a></div>
+    <span class="tl-badge red">SECOND EXAMINER APPROVES</span>
+  </div>
+
+  <div class="tl-item promise">
+    <div class="tl-date">November 25, 2026</div>
+    <div class="tl-title">Turner reopens Northridge and Salmon Creek Apartments</div>
+    <div class="tl-desc">The County&rsquo;s practices for leaving approved developments out of traffic volumes have no support in the code or manual. The Director&rsquo;s discretion is &ldquo;not unlimited.&rdquo; Volumes must be redone. <a href="hearings.html" style="color: var(--blue);">Hearings &rarr;</a></div>
+    <span class="tl-badge blue">RECORDS REOPENED</span>
+  </div>
+
+  <div class="tl-item failure">
+    <div class="tl-date">November 2026</div>
+    <div class="tl-title">Planned housing nearly reached; roads still not built</div>
+    <div class="tl-desc">Approved projects and those that have gone through pre-application in the urban holding area reach about 97% of the homes projected for full build-out in 2018, and upzoning and code changes allow more. No major corridor project is complete, and the road segments studied continue to fail.</div>
+    <span class="tl-badge red">97% OF PROJECTED HOMES IN PROCESS &middot; NO MAJOR ROAD PROJECT DONE</span>
+  </div>
+
+  </details>
+
+  <details class="era" open>
+  <summary class="tl-era"><div class="tl-era-label">What&rsquo;s Ahead</div><div class="era-head">Oral argument December 17; revised traffic analysis in early 2027</div><span class="era-toggle"></span></summary>
+
+  <div class="tl-item promise">
+    <div class="tl-date">December 11, 2026</div>
+    <div class="tl-title">Our reply brief due</div>
+    <div class="tl-desc">Our answer to the developer&rsquo;s response.</div>
+  </div>
+
+  <div class="tl-item warning">
+    <div class="tl-date">December 17, 2026</div>
+    <div class="tl-title">Oral argument before the Superior Court</div>
+    <div class="tl-desc">The judge hears argument on whether the code lets staff override its own concurrency standard. <a href="appeal.html" style="color: var(--blue);">Help fund the appeal &rarr;</a></div>
+    <span class="tl-badge red">ORAL ARGUMENT</span>
+  </div>
+
+  <div class="tl-item promise">
+    <div class="tl-date">Early 2027 (expected)</div>
+    <div class="tl-title">Revised traffic analysis: Northridge and Salmon Creek Apartments</div>
+    <div class="tl-desc">The County and the applicant file the redone volume analysis Turner ordered, with a chance to respond before he decides. Timing depends on the schedule he sets after the December proposals; with the holidays, it&rsquo;s likely to be the new year.</div>
   </div>
 
   <div class="tl-item promise">
     <div class="tl-date">2025&ndash;2027</div>
     <div class="tl-title">NE 29th Ave Roundabout (under construction)</div>
-    <div class="tl-desc">$27.6M. Originally promised summer 2023.</div>
+    <div class="tl-desc">$27.6M. Originally promised summer 2023. NE 179th Street has been closed at NE 29th since August 2025.</div>
   </div>
   <div class="tl-item promise">
     <div class="tl-date">2028&ndash;2030</div>
@@ -629,12 +732,12 @@
   <div class="tl-item promise">
     <div class="tl-date">2029&ndash;2031</div>
     <div class="tl-title">I-5/179th Interchange (WSDOT)</div>
-    <div class="tl-desc">$86M. WSDOT said 2028 in 2018. Has slipped repeatedly. County cannot build or guarantee it.</div>
+    <div class="tl-desc">Now estimated at $117.8M, up from $86M. WSDOT said 2028 in 2018. Has slipped repeatedly. County cannot build or guarantee it.</div>
   </div>
   <div class="tl-item failure">
     <div class="tl-date">2031&ndash;2033</div>
     <div class="tl-title">NE 179th (29th&ndash;50th Ave)</div>
-    <div class="tl-desc">$23.9M. Not on the Reasonably Funded Project List. 6&ndash;8 years past deadline.</div>
+    <div class="tl-desc">$23.9M. Not on the Reasonably Funded Project List and not funded in the 2027&ndash;2032 six-year plan. 6&ndash;8 years past deadline.</div>
     <span class="tl-badge red">NOT FUNDED</span>
   </div>
   <div class="tl-item failure">
@@ -649,6 +752,8 @@
     <div class="tl-desc">Not in any County plan. No timeline. No budget.</div>
     <span class="tl-badge red">NOT IN ANY PLAN</span>
   </div>
+
+  </details>
 
 </div>
 

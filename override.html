@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Moving Override — 179 Gridlock</title>
+<meta name="description" content="How Clark County staff&#39;s explanation for approving development on failing roads has changed in 2026 — and what is left of the concurrency code.">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N2B95D64NG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N2B95D64NG');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #fafaf8;
+    --slate: #4a4a5a;
+    --muted: #7a7a8a;
+    --rule: #d4d4d8;
+    --red: #b91c1c;
+    --red-light: #fef2f2;
+    --red-dark: #991b1b;
+    --blue: #1e3a5f;
+    --blue-light: #eff6ff;
+    --amber: #92400e;
+    --amber-bg: #fffbeb;
+    --green: #166534;
+    --green-bg: #f0fdf4;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); color: var(--ink); background: var(--paper); line-height: 1.65; font-size: 17px; -webkit-font-smoothing: antialiased; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-bottom: 1px solid var(--rule); background: var(--paper); position: sticky; top: 0; z-index: 100; }
+  .nav-brand { font-family: var(--sans); font-weight: 700; font-size: 22px; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+  .nav-brand span { color: var(--red); }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a { color: var(--slate); text-decoration: none; font-size: 15px; font-weight: 500; }
+  .nav-links a:hover { color: var(--ink); }
+  .back-link { display: inline-block; font-size: 14px; font-weight: 600; color: var(--blue); text-decoration: none; margin-bottom: 24px; }
+  .back-link:hover { text-decoration: underline; }
+
+  .container { max-width: 760px; margin: 0 auto; padding: 0 40px; }
+  .page-hero { padding: 48px 40px 0; max-width: 760px; margin: 0 auto; }
+  .page-hero h1 { font-family: var(--serif); font-size: clamp(32px, 4vw, 44px); color: var(--ink); margin-bottom: 12px; letter-spacing: -0.02em; }
+  .page-hero .subtitle { font-size: 18px; color: var(--slate); max-width: 640px; line-height: 1.55; }
+
+  section { padding: 48px 0; }
+  section + section { border-top: 1px solid var(--rule); }
+  h2 { font-family: var(--serif); font-size: clamp(24px, 3vw, 32px); color: var(--ink); margin-bottom: 16px; letter-spacing: -0.01em; }
+  h3 { font-size: 20px; font-weight: 700; color: var(--ink); margin: 28px 0 10px; }
+  p { margin-bottom: 16px; color: var(--slate); }
+
+  .callout { border-left: 4px solid var(--red); background: var(--red-light); padding: 20px 24px; margin: 24px 0; border-radius: 0 6px 6px 0; }
+  .callout p { color: var(--red-dark); font-weight: 500; margin-bottom: 0; font-size: 15px; line-height: 1.55; }
+  .callout.amber { border-left-color: var(--amber); background: var(--amber-bg); }
+  .callout.amber p { color: var(--amber); }
+
+  .case-card { background: white; border: 1px solid var(--rule); border-radius: 8px; padding: 32px; margin: 24px 0; }
+  .case-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+  .case-name { font-family: var(--serif); font-size: 24px; color: var(--ink); }
+  .case-number { font-size: 13px; color: var(--muted); background: var(--paper); padding: 4px 12px; border-radius: 4px; border: 1px solid var(--rule); }
+  .case-meta { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+  .case-meta strong { color: var(--slate); }
+
+  .mini-timeline { list-style: none; margin: 20px 0; padding-left: 20px; border-left: 2px solid var(--rule); }
+  .mini-timeline li { position: relative; padding: 6px 0 6px 18px; font-size: 14px; color: var(--slate); }
+  .mini-timeline li::before { content: ''; position: absolute; left: -27px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--rule); border: 2px solid var(--paper); }
+  .mini-timeline li.highlight::before { background: var(--red); }
+  .mini-timeline .date { font-weight: 700; font-size: 13px; color: var(--ink); display: block; }
+
+  .petition-banner { background: var(--red); padding: 48px 40px; text-align: center; }
+  .petition-banner h2 { color: white; font-family: var(--serif); margin-bottom: 12px; }
+  .petition-banner p { color: rgba(255,255,255,0.8); max-width: 520px; margin: 0 auto 24px; }
+  .btn-petition { display: inline-block; padding: 16px 36px; background: white; color: var(--red); font-family: var(--sans); font-weight: 700; font-size: 17px; border-radius: 6px; text-decoration: none; }
+  .btn-petition:hover { background: var(--paper); }
+
+  footer { border-top: 1px solid var(--rule); padding: 48px 40px; text-align: center; }
+  footer p { font-size: 14px; color: var(--muted); max-width: 640px; margin: 0 auto 8px; }
+  footer a { color: var(--slate); }
+
+  @media (max-width: 640px) {
+    .page-hero h1 { font-size: 28px; }
+    .container, .page-hero { padding: 0 20px; }
+    .case-card { padding: 24px 20px; }
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+  }
+
+  .summary-box { background: var(--ink); color: white; border-radius: 8px; padding: 28px 32px; margin: 8px 0 0; }
+  .summary-box h2 { color: white; font-size: 24px; margin-bottom: 12px; }
+  .summary-box p { color: rgba(255,255,255,0.85); margin-bottom: 12px; }
+  .summary-box ul { margin: 0 0 0 20px; color: rgba(255,255,255,0.85); }
+  .summary-box li { margin-bottom: 8px; }
+  .summary-box strong { color: white; }
+  .stage { border-left: 3px solid var(--rule); padding: 4px 0 20px 24px; position: relative; }
+  .stage::before { content: ''; position: absolute; left: -8px; top: 8px; width: 13px; height: 13px; border-radius: 50%; background: var(--paper); border: 3px solid var(--red); }
+  .stage .when { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--red); }
+  .stage h3 { margin: 2px 0 6px; font-size: 18px; }
+  .stage p { font-size: 15.5px; margin-bottom: 8px; }
+  .stage q { font-style: italic; color: var(--ink); }
+  .cmp { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15px; }
+  .cmp th { background: var(--ink); color: white; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; padding: 10px 14px; text-align: left; }
+  .cmp td { padding: 12px 14px; border-bottom: 1px solid var(--rule); color: var(--slate); vertical-align: top; }
+  .cmp td:first-child { font-weight: 700; color: var(--ink); width: 24%; }
+  .cmp td:last-child { color: var(--red-dark); }
+  @media (max-width: 640px) { .summary-box { padding: 22px 20px; } .cmp { font-size: 13px; } .cmp th, .cmp td { padding: 8px; } }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; background: var(--red); color: white; padding: 2px 8px; border-radius: 3px; margin-left: 6px; vertical-align: middle; }
+  .stage .num { font-family: var(--serif); color: var(--red); font-size: 22px; margin-right: 6px; }
+  .short-list { list-style: none; margin: 16px 0; }
+  .short-list li { padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 15.5px; color: var(--slate); }
+  .short-list li:last-child { border-bottom: none; }
+  .short-list strong { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-brand">179<span>Gridlock</span></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="override.html" style="color: var(--ink); font-weight: 700;">The Override</a>
+    <a href="hearings.html">Hearings</a>
+    <a href="timeline.html">Timeline</a>
+    <a href="compplan.html">Comp Plan</a>
+    <a href="appeal.html" style="color: #b91c1c; font-weight: 700;">Fund the Appeal</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <a href="/" class="back-link">&larr; Back to 179Gridlock.com</a>
+  <h1>The rule didn&rsquo;t change. What staff do keeps changing.</h1>
+  <p class="subtitle">
+    The County&rsquo;s code says a road fails once it carries more than 90% of its capacity, and failing
+    roads mean no approval. In 2026, each time one way of getting around that test ran into trouble,
+    County staff switched to another. None of them is in the code.
+  </p>
+</div>
+
+<section style="padding-top: 32px;">
+  <div class="container">
+    <div class="summary-box">
+      <h2>In one minute</h2>
+      <ul>
+        <li><strong>The test is simple:</strong> traffic volume divided by road capacity. Over 0.90 fails.
+            The code sets how volume is counted and what each road&rsquo;s capacity is.</li>
+        <li><strong>The roads fail it.</strong> Developer-commissioned traffic studies, done the way the code
+            requires, show corridor after corridor over 0.90.</li>
+        <li><strong>Staff keep changing the method.</strong> In one year they went from &ldquo;the
+            intersections are fine&rdquo; to recalculating road capacity themselves &mdash; to letting each
+            applicant calculate it.</li>
+        <li><strong>So the 0.90 no longer tests anything the code defines.</strong></li>
+        <li><strong>The method is supposed to follow the code. No one adopted any of this.</strong> The Council
+            never voted on it, and the code&rsquo;s required concurrency manual hasn&rsquo;t been updated since 2011.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>What&rsquo;s left of the code</h2>
+    <p>The code fixes every part of the test. Today, staff &mdash; and now applicants &mdash; decide every part of it.</p>
+    <table class="cmp">
+      <thead><tr><th>Part of the test</th><th>What the code says</th><th>What happens now</th></tr></thead>
+      <tbody>
+        <tr><td>Volume</td><td>Count existing traffic plus approved, unbuilt developments</td><td>Staff decide case by case which approved developments count</td></tr>
+        <tr><td>Capacity</td><td>Fixed in a code table &mdash; e.g., 900 vehicles an hour for a two-lane arterial like NE 119th, less if the road isn&rsquo;t built to standard</td><td>Staff recalculate it (in one case, to 1,900), or let each applicant&rsquo;s engineer compute it &mdash; so the same road can have a different capacity for every development</td></tr>
+        <tr><td>Over 0.90</td><td>No concurrency approval unless the standard is met</td><td>A &ldquo;potential&rdquo; exceedance that triggers a second calculation</td></tr>
+        <tr><td>Who sets the method</td><td>The method must follow the code. The Public Works Director adopts it in a published manual, and where the manual and the code conflict, the code controls</td><td>Staff choose a method case by case, and not one that follows the code. The manual is from 2011, and nothing from a Director authorizing these methods has been produced</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <p>
+        <strong>Staff didn&rsquo;t cite (F)(9) at all until May 21, partway through the 174th Street hearing.</strong>
+        The Examiner had asked for the code basis on April 23 and held the record open, and (F)(9) appeared in
+        that open record. Before then, approvals cited no section of the code.
+        <br><br>
+        <strong>Staff now say all of this is allowed under subsection (F)(9).</strong> (F)(9) is about how
+        traffic <em>volume</em> is counted &mdash; the &ldquo;V&rdquo; in volume-to-capacity. It says nothing
+        about changing a road&rsquo;s capacity, replacing the corridor test with intersections, or letting each
+        applicant set its own capacity. Whether (F)(9) allows any of this is the question now before the
+        Superior Court in our appeal. <a href="appeal.html" style="color: var(--red-dark); font-weight: 700; text-decoration: underline;">Help fund it &rarr;</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>How the method changed in 2026</h2>
+    <p>
+      Each step came in when the one before it couldn&rsquo;t clear a failing road. Everything below comes
+      from County staff reports, filings, and hearing transcripts.
+    </p>
+
+    <div class="stage">
+      <div class="when">Used prior to April 2026</div>
+      <h3><span class="num">1</span>The intersections are fine, so approve <span class="tag">Not in the code</span></h3>
+      <p>When a corridor failed, staff looked at the intersections at each end. If those looked acceptable,
+         the failure was set aside as &ldquo;corridor mobility facilitated with good intersection LOS.&rdquo;
+         At the April 23 hearing, the County&rsquo;s concurrency engineer could not identify a code basis for it.
+         Staff findings cited no section of the code for it.</p>
+    </div>
+
+    <div class="stage">
+      <div class="when">May 21, 2026</div>
+      <h3><span class="num">2</span>Change the street&rsquo;s capacity <span class="tag">Not in the code</span></h3>
+      <p>Four weeks into the 174th Street hearing, Step 1 couldn&rsquo;t clear NE 179th between NE 29th and
+         NE 50th, because the intersection at NE 50th itself fails. So staff argued that stretch could carry more
+         than the code&rsquo;s capacity &mdash; the first time capacity was put in question &mdash; and cited (F)(9)
+         for any of this for the first time.</p>
+    </div>
+
+    <div class="stage">
+      <div class="when">July &ndash; August 2026</div>
+      <h3><span class="num">3</span>Explain the failure away with a detailed intersection write-up <span class="tag">Not in the code</span></h3>
+      <p>In Livingstone Meadows and NW 9th Avenue, staff wrote detailed accounts of the end intersections
+         &mdash; lane counts, delays, &ldquo;no queueing issues&rdquo; &mdash; to argue the failing segment
+         wasn&rsquo;t really a problem. They described this as an evaluation <q>outside of the code&rsquo;s
+         prescriptive measures.</q> On NE 78th Street, that write-up left out a turn movement running over
+         capacity and the County&rsquo;s own warning that signals there &ldquo;can cause backups.&rdquo;</p>
+    </div>
+
+    <div class="stage">
+      <div class="when">September 18 &ndash; October 1, 2026</div>
+      <h3><span class="num">4</span>Staff calculate the road at double its capacity <span class="tag">Not in the code</span></h3>
+      <p>The first time staff actually calculated a road&rsquo;s capacity themselves. In Heartwood North, a lane the code rates at 900 vehicles an hour
+         was treated as carrying 1,900. Ratios that had been over 0.90 came out as low as 0.46, and staff
+         said the roads didn&rsquo;t fail at all. The code&rsquo;s own test became the
+         <q>conservative</q> option.</p>
+    </div>
+
+    <div class="stage">
+      <div class="when">September 23 &amp; 30, 2026</div>
+      <h3><span class="num">5</span>Hand the capacity calculation to the applicant <span class="tag">Not in the code</span></h3>
+      <p>Before any traffic study was written, pre-application reports for two new projects near 179th
+         (Cedar Vista and The Commons at Whipple Creek) told applicants that if a corridor exceeds 0.90 they
+         may mitigate <em>or</em> have their own study calculate the road&rsquo;s capacity. Denial isn&rsquo;t
+         listed. Deciding what a road can carry moves from the County to each developer&rsquo;s engineer, and the
+         answer can change from one development to the next.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>The explanation kept changing too</h2>
+    <ul class="short-list">
+      <li><strong>May:</strong> the 0.90 is an &ldquo;initial screening tool,&rdquo; and the code&rsquo;s capacities are &ldquo;baseline&rdquo; values under ideal conditions.</li>
+      <li><strong>June:</strong> staff work &ldquo;outside of the code&rsquo;s prescriptive measures,&rdquo; and the 0.90 is &ldquo;not binding or a &lsquo;flat prohibition.&rsquo;&rdquo;</li>
+      <li><strong>August:</strong> factors are applied &ldquo;in lieu of the code-prescribed threshold values.&rdquo;</li>
+      <li><strong>October:</strong> the code&rsquo;s test is the &ldquo;conservative&rdquo; option, and staff&rsquo;s own calculation shows no failure.</li>
+      <li><strong>The origin:</strong> staff&rsquo;s account of when the practice began has changed &mdash; first 2010, then &ldquo;the 2014 time frame.&rdquo; Whatever its roots, it wasn&rsquo;t part of the plan in 2014. When the Council adopted the 0.90 standard that year, the change was expected to serve concurrency well for years to come, and intersection performance was described as an added safety net, not a substitute for the corridor test. When the code was updated again in 2016, staff raised no problems with the corridor standard and asked for no override. The practice isn&rsquo;t in the County&rsquo;s 2011 concurrency manual, and the Council never adopted it.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>What the Hearing Examiners did</h2>
+    <ul class="short-list">
+      <li><strong>April 23 &mdash; 174th Street:</strong> Examiner Turner noted the code <q>doesn&rsquo;t say anything about level of service</q> at the end intersections.</li>
+      <li><strong>June 11 &mdash; Heartwood North:</strong> the applicant&rsquo;s attorney asked to postpone to September; he&rsquo;d <q>rather not get a denial if there&rsquo;s a code fix in the works.</q></li>
+      <li><strong>July 9 &mdash; 174th Street:</strong> Turner approved, ruling the Public Works Director may override the failing corridors. <a href="appeal.html">Now on appeal &rarr;</a></li>
+      <li><strong>September 10 &mdash; Heartwood North:</strong> Examiner Kearns called the (F)(9) reading <q>almost an exception that consumes the rule.</q></li>
+      <li><strong>November 13 &mdash; Heartwood North:</strong> Kearns approved on staff&rsquo;s recalculated capacity.</li>
+      <li><strong>November 25 &mdash; Northridge and Salmon Creek Apartments:</strong> Turner reopened both records. The County&rsquo;s practices for leaving approved developments out of traffic volumes have no support in the code or manual, and the volumes must be redone. The revised analysis likely won&rsquo;t come in until the new year.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Why it matters</h2>
+    <p>
+      Concurrency exists to stop approvals before the roads can carry them. Once a development is approved,
+      its traffic is permanent. These methods are being used where that&rsquo;s hardest to undo: in the areas
+      where the County lifted urban holding &mdash; the overlay that held development back until roads were
+      built &mdash; and where the County&rsquo;s own budget shows the road program is short.
+    </p>
+    <p>
+      The fix isn&rsquo;t complicated. Apply the code as written. If the County wants a different standard,
+      the Council can adopt one in public, the way it adopted this one.
+    </p>
+    <p style="margin-top: 24px;">
+      <a href="appeal.html" style="display: inline-block; padding: 14px 28px; font-size: 15px; font-weight: 700; text-decoration: none; border-radius: 6px; background: var(--red); color: white;">Help fund the appeal &rarr;</a>
+      &nbsp;
+      <a href="hearings.html" style="display: inline-block; padding: 14px 28px; font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 6px; border: 1.5px solid var(--rule); color: var(--ink);">See the hearings &rarr;</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p><strong>179Gridlock.com</strong></p>
+  <p>A public information resource about transportation concurrency in the NE 179th Street corridor, Clark County, Washington.</p>
+  <p style="margin-top: 16px; font-size: 13px;">&copy; 2026 &middot; <a href="mailto:info@179gridlock.com">Contact</a></p>
+</footer>
+
+</body>
+</html>
