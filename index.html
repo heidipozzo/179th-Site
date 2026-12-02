@@ -620,6 +620,10 @@
   details.ev > summary:hover .ev-toggle { background: var(--blue); color: white; }
   details.ev > summary:hover .ev-title { text-decoration: underline; text-underline-offset: 4px; }
   details.ev section { border-top: none !important; padding-top: 8px; }
+  .record-list { list-style: none; margin: 8px 0 0; }
+  .record-list li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--rule); position: relative; font-size: 15.5px; color: var(--slate); }
+  .record-list li:last-child { border-bottom: none; }
+  .record-list li::before { content: '\2192'; position: absolute; left: 0; color: var(--red); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -638,6 +642,7 @@
     <a href="override.html">The Override</a>
     <a href="hearings.html">Hearings</a>
     <a href="timeline.html">Timeline</a>
+    <a href="evidence.html">Understanding the Numbers</a>
     <a href="compplan.html">Comp Plan</a>
     <a href="appeal.html" style="color: var(--red); font-weight: 700;">Fund the Appeal</a>
   </div>
@@ -718,6 +723,15 @@
            <a href="compplan.html" style="color: var(--blue); font-weight: 600;">What the Plan does &rarr;</a></p>
       </div>
     </div>
+
+    <div style="max-width: 860px; margin: 40px auto 0; border-top: 1px solid var(--rule); padding-top: 28px;">
+      <div class="section-label" style="display: block; text-align: center;">On the Record</div>
+      <ul class="record-list">
+        <li><strong style="color: var(--ink);">The developer&rsquo;s own engineer found 22 failing corridors</strong> in the Vancouver urban growth area, all but one in two high-growth areas (May 2026).</li>
+        <li><strong style="color: var(--ink);">Developers asked the County to change the code</strong> rather than defend the practice: five developer-side parties, including the Building Industry Association, citing 29+ projects (April&ndash;May 2026).</li>
+        <li><strong style="color: var(--ink);">A Hearing Examiner has ruled the Director&rsquo;s discretion is &ldquo;not unlimited.&rdquo;</strong> Turner found that nothing in the code or the manual lets the Director use professional judgment to disregard the code&rsquo;s requirements (November 25, 2026).</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -728,6 +742,7 @@
     <h2>The data behind it</h2>
     <p>Every figure comes from public records: developer-commissioned traffic studies, County documents, and
        meeting records. Open any section for the detail.</p>
+    <p>New to V/C and level of service? <a href="evidence.html" style="color: var(--blue); font-weight: 600;">Understanding the numbers &rarr;</a></p>
   </div>
 </section>
 
